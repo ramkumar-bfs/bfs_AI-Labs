@@ -1,14 +1,17 @@
 {
   "3": {
     "inputs": {
-      "seed": 5615143357583456,
-      "steps": 20,
-      "cfg": 8,
-      "sampler_name": "euler",
-      "scheduler": "normal",
+      "seed": [
+        "42",
+        0
+      ],
+      "steps": 50,
+      "cfg": 2.2,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "simple",
       "denoise": 1,
       "model": [
-        "4",
+        "11",
         0
       ],
       "positive": [
@@ -31,7 +34,7 @@
   },
   "4": {
     "inputs": {
-      "ckpt_name": "v1-5-pruned-emaonly-fp16.safetensors"
+      "ckpt_name": "playground-v2.5-1024px-aesthetic.fp16.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {
@@ -40,8 +43,8 @@
   },
   "5": {
     "inputs": {
-      "width": 200,
-      "height": 200,
+      "width": 1280,
+      "height": 720,
       "batch_size": 1
     },
     "class_type": "EmptyLatentImage",
@@ -51,7 +54,7 @@
   },
   "6": {
     "inputs": {
-      "text": "beautiful scenery nature glass bottle landscape, , purple galaxy bottle,",
+      "text": "A lone astronaut floating in deep space, full body view, wearing a realistic NASA-style EVA space suit with detailed fabric textures, metallic joints, life-support backpack, and an American flag patch on the arm. The astronaut’s helmet visor is glossy and reflective, showing swirling galaxies, stars, and nebulae inside the reflection.\n\nSurrounding the astronaut is a vast cosmic scene filled with vibrant nebula clouds in purple, magenta, pink, and fiery orange hues, blending smoothly like cosmic smoke. Bright stars sparkle across the scene with cinematic light flares. Several planets and moons of varying sizes float nearby, some partially lit, others shadowed, with realistic surface details.\n\nThe background features a dramatic deep-space vista with star clusters, distant galaxies, and glowing cosmic dust, creating a sense of infinite scale and wonder. Lighting is dramatic and high contrast, with rim light outlining the astronaut and soft ambient glow from the nebulae.\n\nUltra-detailed, hyper-realistic, cinematic sci-fi artwork, sharp focus, high resolution, 8K quality, epic composition, dynamic depth, vibrant colors, fantasy realism, digital painting, concept art, space exploration theme, awe-inspiring and surreal atmosphere.",
       "clip": [
         "4",
         1
@@ -64,7 +67,7 @@
   },
   "7": {
     "inputs": {
-      "text": "text, watermark",
+      "text": "watermark",
       "clip": [
         "4",
         1
@@ -91,9 +94,24 @@
       "title": "VAE Decode"
     }
   },
-  "9": {
+  "11": {
     "inputs": {
-      "filename_prefix": "ComfyUI",
+      "sampling": "edm_playground_v2.5",
+      "sigma_max": 120,
+      "sigma_min": 0.002,
+      "model": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingContinuousEDM",
+    "_meta": {
+      "title": "ModelSamplingContinuousEDM"
+    }
+  },
+  "37": {
+    "inputs": {
+      "filename_prefix": "pg25/ComfyUI",
       "images": [
         "8",
         0
@@ -102,6 +120,15 @@
     "class_type": "SaveImage",
     "_meta": {
       "title": "Save Image"
+    }
+  },
+  "42": {
+    "inputs": {
+      "seed": 595166465283784
+    },
+    "class_type": "seed _O",
+    "_meta": {
+      "title": "seed _O"
     }
   }
 }

@@ -39,6 +39,12 @@ class ComfyUIMonitor:
         msg = json.loads(message)
         message_type = msg.get("type")
         with self._lock:
+            if message_type == "status":
+                if not msg["data"]["status"]["exec_info"]["queue_remaining"]:
+                    self.finished = True
+                    self.total_progress = 100
+                    self._terminate_safe()
+                    return
             if message_type == "executing":
                 node = msg["data"]["node"]
 
@@ -106,11 +112,8 @@ class ComfyUIMonitor:
 
     def stop(self):
         """Close WebSocket cleanly"""
-        if self.ws:
-            try:
-                self.ws.close()
-            except Exception:
-                pass
+        if self.ws and self.ws.sock and self.ws.sock.connected:
+            self.ws.close()
 
     # ---------------- Public API ---------------- #
 
