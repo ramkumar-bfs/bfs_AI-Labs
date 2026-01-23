@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000'
+// Use empty string to use relative URLs through Vite proxy
+// For production, set VITE_API_BASE environment variable if needed
+const API_BASE = import.meta.env.VITE_API_BASE || ''
 
 const getCookie = (name) => {
   const match = document.cookie.match(new RegExp(`(^|; )${name}=([^;]*)`))
