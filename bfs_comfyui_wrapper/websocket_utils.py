@@ -18,6 +18,7 @@ class ComfyUIMonitor:
         self.total_nodes = len(self._workflow_json)
 
         # Runtime state
+        self.queue_status = False
         self.error = None
         self.completed_nodes = 0
         self.current_node = None
@@ -40,12 +41,16 @@ class ComfyUIMonitor:
         message_type = msg.get("type")
         with self._lock:
             if message_type == "status":
-                if not msg["data"]["status"]["exec_info"]["queue_remaining"]:
+                queue = msg["data"]["status"]["exec_info"]["queue_remaining"]
+                if not queue:
                     self.finished = True
                     self.total_progress = 100
                     self._terminate_safe()
                     return
+                self.queue_status = True
+
             if message_type == "executing":
+                self.queue_status = False
                 node = msg["data"]["node"]
 
                 # Execution finished
@@ -61,6 +66,7 @@ class ComfyUIMonitor:
                 self.current_node = node
 
             elif message_type == "progress":
+                self.queue_status = False
                 value = msg["data"]["value"]
                 maxv = msg["data"]["max"]
                 self.sampler_progress = value / maxv
@@ -122,6 +128,7 @@ class ComfyUIMonitor:
         with self._lock:
             return {
                 "workflow": self._workflow_name,
+                "queue_status": self.queue_status,
                 "current_node": self.current_node,
                 "completed_nodes": self.completed_nodes,
                 "total_nodes": self.total_nodes,

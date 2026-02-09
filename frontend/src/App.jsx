@@ -3,6 +3,7 @@ import AboutSection from './components/AboutSection.jsx'
 import Hero from './components/Hero.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import ImageGeneration from './pages/ImageGeneration.jsx'
+import ImageToImage from './pages/ImageToImage.jsx'
 import MediaAssets from './pages/MediaAssets.jsx'
 import Login from './pages/Login.jsx'
 import { ensureCsrf, getMe, login, logout } from './services/auth.js'
@@ -68,6 +69,8 @@ const App = () => {
     switch (currentPage) {
       case 'image-generation':
         return <ImageGeneration />
+      case 'image-to-image':
+        return <ImageToImage />
       case 'media-assets':
         return <MediaAssets />
       case 'home':

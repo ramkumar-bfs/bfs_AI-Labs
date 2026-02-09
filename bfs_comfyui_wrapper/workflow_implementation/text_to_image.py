@@ -20,7 +20,7 @@ def execute(*args, **kwargs):
     client_id = generate_client_id()
     # Comfyui server url
     server_url = get_comfyui_server_endpoint()
-    workflow_name = "text_to_image(close-up)"
+    workflow_name = "text_to_image_1"
     # Read Workflow
     workflow = read_workflow(workflow_name)
     # Gather Inputs

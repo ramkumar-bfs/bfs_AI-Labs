@@ -23,4 +23,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('auth_app.urls')),
     path('api/image/', include('image_generation.urls')),
+    path('api/image-to-image/', include('image_to_image.urls')),
 ]

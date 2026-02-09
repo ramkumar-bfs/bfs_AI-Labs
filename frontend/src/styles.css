@@ -7,6 +7,177 @@
   color: #f4f6fb;
 }
 
+/* ImageToImage (i2i) color palette and shared styles
+   - These are the original i2i colors extracted from the
+     ImageToImage.jsx inline styles so the tool uses a common
+     stylesheet and consistent color codes (not the new theme).
+*/
+:root {
+  --i2i-gradient-start: #667eea; /* primary gradient start (kept) */
+  --i2i-gradient-end:   #764ba2; /* primary gradient end (kept) */
+  /* Use existing dark theme colors to match project */
+  --i2i-toolbar-bg:     #171922; /* dark toolbar / card background */
+  --i2i-toolbar-border: #2d3444;
+
+  --i2i-text:           #f4f6fb; /* light text on dark bg */
+  --i2i-muted:          #9aa4b8;
+  --i2i-divider:        #262b37;
+
+  --i2i-btn-primary:    #667eea;
+  --i2i-btn-secondary:  #6c757d;
+  --i2i-btn-success:    #28a745;
+  --i2i-btn-danger:     #dc3545;
+
+  --i2i-tool-bg:        #0f121a; /* inner tool bg */
+  --i2i-tool-border:    #2d3444;
+
+  --i2i-crop-border:    #667eea;
+  --i2i-crop-bg:        rgba(102, 126, 234, 0.06);
+}
+
+/* Shared classes for ImageToImage component to consume */
+.i2i-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Use the same dark app background used by ImageGeneration pages */
+  background: transparent;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.i2i-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 30px;
+  background: var(--i2i-toolbar-bg);
+  border-bottom: 2px solid var(--i2i-toolbar-border);
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.i2i-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.i2i-btn-primary { background: var(--i2i-btn-primary); color: white; }
+.i2i-btn-secondary { background: var(--i2i-btn-secondary); color: white; }
+.i2i-btn-success { background: var(--i2i-btn-success); color: white; }
+.i2i-btn-danger { background: var(--i2i-btn-danger); color: white; }
+
+.i2i-btn-tool { background: var(--i2i-tool-bg); color: var(--i2i-text); border: 2px solid var(--i2i-tool-border); }
+.i2i-btn-tool-active { background: var(--i2i-btn-primary); color: white; border-color: var(--i2i-btn-primary); }
+
+.i2i-size-display { background: white; padding: 5px 10px; border-radius: 4px; font-weight: 600; color: var(--i2i-btn-primary); }
+.i2i-zoom-display { background: white; padding: 5px 10px; border-radius: 4px; font-weight: 600; color: var(--i2i-gradient-end); }
+
+.i2i-divider { width: 1px; height: 30px; background: var(--i2i-divider); margin: 0 5px; }
+
+.i2i-crop-overlay { position: absolute; border: 2px dashed var(--i2i-crop-border); background: var(--i2i-crop-bg); pointer-events: none; display: none; }
+
+.i2i-placeholder { text-align: center; color: var(--i2i-muted); padding: 60px 20px; }
+.i2i-placeholder-title { margin-bottom: 15px; color: var(--i2i-text); }
+.i2i-placeholder-text { margin-bottom: 25px; font-size: 16px; }
+
+.i2i-canvas-container { padding: 30px; display: flex; justify-content: center; align-items: center; min-height: 500px; background: var(--i2i-toolbar-bg); max-width: 1400px; margin: 0 auto; }
+
+.i2i-canvas-scroll-wrapper { max-width: 100%; max-height: 600px; overflow: auto; display: inline-block; }
+
+.i2i-canvas-wrapper { position: relative; display: inline-block; box-shadow: 0 8px 24px rgba(0,0,0,0.35); border-radius: 8px; overflow: hidden; background: var(--i2i-tool-bg); border: 1px solid var(--i2i-tool-border); }
+
+.i2i-canvas { display: block; max-width: 100%; height: auto; }
+.i2i-mask-canvas { position: absolute; top: 0; left: 0; cursor: crosshair; }
+
+.i2i-label { font-size: 14px; font-weight: 600; color: var(--i2i-text); margin-right: 8px; }
+.i2i-range-input { width: 120px; cursor: pointer; }
+
+.i2i-info-panel { padding: 20px 30px; background: var(--i2i-toolbar-bg); border-top: 2px solid var(--i2i-toolbar-border); border-radius: 0 0 12px 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; max-width: 1400px; margin: 0 auto; }
+.i2i-info-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--i2i-text); }
+
+/* Layout for vertical tools + prompts and right output preview */
+.i2i-layout { display: flex; gap: 20px; max-width: 1400px; margin: 20px auto; align-items: flex-start; flex-wrap: wrap; }
+.i2i-left-panel { flex: 0 0 380px; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 16px; }
+.i2i-inpaint-box { border: 3px solid var(--i2i-tool-border); border-radius: 8px; background: var(--i2i-tool-bg); display:flex; align-items:center; justify-content:center; overflow:hidden; width: 100%; height: 300px; min-height: unset; }
+.i2i-input-preview { max-width: 100%; max-height: 100%; display: block; object-fit: contain; background: #000; }
+.i2i-inpaint-title { color: var(--i2i-text); opacity:0.9; }
+.i2i-vertical-tools { display: flex; flex-direction: column; gap: 8px; }
+.i2i-prompts { display: flex; flex-direction: column; gap: 8px; }
+.i2i-textarea { width: 100%; min-height: 80px; resize: vertical; padding: 10px; border-radius: 8px; border: 1px solid var(--i2i-tool-border); background: var(--i2i-tool-bg); color: var(--i2i-text); }
+
+.i2i-center { flex: 1; }
+.i2i-right-panel { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 12px; }
+.i2i-output-loader { padding: 16px; border-radius: 12px; background: var(--i2i-tool-bg); border: 1px solid var(--i2i-tool-border); display:flex; flex-direction:column; gap:12px; align-items:center; min-height: 320px; }
+.i2i-output-image { width: 100%; height: 100%; border-radius: 8px; background: #000; object-fit: contain; }
+
+/* Progress bar removed for simplified left panel */
+
+/* Modal for inpaint tool */
+.i2i-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.i2i-modal-content {
+  width: min(1100px, 95%);
+  max-height: 90vh;
+  background: var(--i2i-toolbar-bg);
+  border: 1px solid var(--i2i-tool-border);
+  border-radius: 12px;
+  overflow: auto;
+  padding: 16px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+}
+.i2i-modal-close {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  background: transparent;
+  border: none;
+  color: var(--i2i-text);
+  font-size: 22px;
+  cursor: pointer;
+}
+.i2i-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.i2i-modal-body {
+  display: flex;
+  gap: 12px;
+}
+.i2i-modal-canvas-wrapper { flex: 1; display:flex; justify-content:center; align-items:center; }
+
+/* (no framed inner area) */
+.i2i-modal-canvas-wrapper { flex: 1; display:flex; justify-content:center; align-items:center; }
+
+/* Simple 2x2 grid for the main page */
+.i2i-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1400px; margin: 36px auto; }
+.i2i-grid-item { background: transparent; border-radius: 10px; padding: 8px; min-height: 160px; }
+.i2i-grid-item .i2i-textarea { min-height: 160px; }
+.i2i-grid-item .i2i-inpaint-box { height: 320px; }
+.i2i-grid-item .i2i-output-loader { min-height: 320px; }
+
+@media (max-width: 1000px) {
+  .i2i-layout { flex-direction: column; }
+  .i2i-left-panel, .i2i-right-panel { width: 100%; }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -881,7 +1052,8 @@ body {
 
 .generated-image-container {
   width: 100%;
-  min-height: 500px;
+  /* increase preview area height for model preview */
+  min-height: 72vh;
   border-radius: 16px;
   border: 1px solid #2d3444;
   background: #0f121a;
@@ -949,6 +1121,41 @@ body {
   color: #5a6274;
 }
 
+/* I2I toolbar and controls (moved from ImageToImage.jsx) */
+.i2i-modal-inner { position: relative; }
+.i2i-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 30px;
+  background: #171922;
+  border-bottom: 2px solid #2d3444;
+  align-items: center;
+}
+.hidden-file-input { display: none; }
+.i2i-tool-group { display: flex; gap: 8px; align-items: center; padding: 5px 0; }
+.i2i-divider { width: 1px; height: 30px; background: #262b37; margin: 0 5px; }
+.i2i-button { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary { background: #667eea; color: #ffffff; }
+.btn-secondary { background: #6c757d; color: #ffffff; }
+.btn-success { background: #28a745; color: #ffffff; }
+.btn-danger { background: #dc3545; color: #ffffff; }
+.btn-tool { background: #0f121a; color: #f4f6fb; border: 2px solid #2d3444; }
+.btn-tool.active { background: #667eea; color: #ffffff; border-color: #667eea; }
+.i2i-range-input { width: 120px; cursor: pointer; }
+.i2i-size-display { background: #0f121a; padding: 5px 10px; border-radius: 4px; font-weight: 600; color: #667eea; border: 1px solid #2d3444; }
+.i2i-zoom-display { background: #0f121a; padding: 5px 10px; border-radius: 4px; font-weight: 600; color: #764ba2; border: 1px solid #2d3444; }
+.i2i-canvas-container { padding: 30px; display: flex; justify-content: center; align-items: center; min-height: 500px; background: #0f121a; flex: 1; overflow: auto; }
+.i2i-crop-overlay { position: absolute; border: 2px dashed #667eea; background: rgba(102, 126, 234, 0.1); pointer-events: none; display: none; }
+.i2i-canvas { display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.6); border-radius: 8px; background: #000; border: 1px solid #2d3444; }
+.i2i-mask-canvas { position: absolute; top: 0; left: 0; cursor: crosshair; pointer-events: auto; }
+.image-placeholder-title { margin-bottom: 15px; color: #f4f6fb; }
+.image-placeholder-text { margin-bottom: 25px; font-size: 16px; }
+
+/* Small helpers */
+.i2i-inpaint-box { cursor: pointer; }
+.generate-wrapper { margin-top: 12px; }
+
 .progress-container {
   display: flex;
   align-items: center;
@@ -999,8 +1206,80 @@ body {
   cursor: not-allowed;
 }
 
+/* Make the generate button match the width of the negative prompt textarea
+   only within the Image-to-Image prompt area */
+
+/* Ensure the generate button fills the same width as the negative prompt
+  (the button lives in the third child div of .prompt-section) */
+.prompt-section > div:nth-child(3) .generate-button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
 .nav-subitem.active {
   background: #1f2330;
   border-color: #2d3444;
   color: #3dd5ff;
 }
+
+/* Image-to-Image tool styles consolidated here (adapted to dark theme) */
+.image-tool-container {
+  background: rgba(23,25,34,0.6);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  overflow: hidden;
+  border: 1px solid #262b37;
+}
+
+.image-tool-container .header {
+  background: linear-gradient(135deg, rgba(61,213,255,0.08) 0%, rgba(20,120,255,0.06) 100%);
+  color: #e6f7ff;
+  padding: 20px 30px;
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 30px;
+  background: rgba(15,18,26,0.6);
+  border-bottom: 1px solid #262b37;
+  align-items: center;
+}
+
+.tool-group { display:flex; gap:8px; align-items:center }
+.divider { width:1px; height:30px; background:#262b37; margin:0 5px }
+
+button { padding:8px 14px; border-radius:6px; cursor:pointer; font-weight:600 }
+.btn-primary { background: linear-gradient(135deg, #3dd5ff, #1478ff); color:#0e1016; border:none }
+.btn-secondary { background:#2d3444; color:#c6cde0 }
+.btn-success { background:#28a745; color:#0e1016 }
+.btn-danger { background:#e05555; color:#0e1016 }
+.btn-tool { background:transparent; color:#d6dbea; border:1px solid #2d3444; padding:8px 12px }
+.btn-tool.active { background:linear-gradient(90deg,#3dd5ff,#1478ff); color:#0e1016; border-color:transparent }
+
+.canvas-container { padding:30px; display:flex; justify-content:center; align-items:center; min-height:360px; background:transparent }
+.canvas-wrapper { position:relative; display:inline-block; box-shadow:0 8px 24px rgba(0,0,0,0.6); border-radius:8px; overflow:hidden; background:#0f121a }
+.canvas-scroll-wrapper { max-width:100%; max-height:600px; overflow:auto; display:inline-block }
+canvas { display:block; cursor:crosshair; max-width:100%; height:auto }
+
+.placeholder { text-align:center; color:#98a0b3; padding:60px 20px }
+.placeholder h2 { margin-bottom:15px; color:#f4f6fb }
+
+.info-panel { padding:20px 30px; background: rgba(15,18,26,0.6); border-top:1px solid #262b37; display:flex; justify-content:space-between; flex-wrap:wrap; gap:15px }
+.info-item { display:flex; align-items:center; gap:8px; font-size:14px; color:#c6cde0 }
+
+.crop-overlay { position:absolute; border:2px dashed rgba(61,213,255,0.6); background:rgba(61,213,255,0.04); pointer-events:none; display:none }
+.size-display, .zoom-display { background:#0f121a; padding:5px 8px; border-radius:4px; font-weight:600; color:#c6cde0 }
+
+@media (max-width:768px) {
+  .toolbar { padding:15px }
+  .tool-group { width:100% }
+  .divider { display:none }
+  button { flex:1; justify-content:center }
+}
+
+/* End consolidated ImageToImage rules */

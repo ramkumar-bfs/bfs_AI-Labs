@@ -49,6 +49,15 @@ const Sidebar = ({ user, onLogout, currentPage, onNavigate }) => {
               >
                 Image generation
               </button>
+                  <button
+                    className={`nav-item nav-subitem ${
+                      currentPage === 'image-to-image' ? 'active' : ''
+                    }`}
+                    type="button"
+                    onClick={() => handleNavClick('image-to-image')}
+                  >
+                    Image-to-Image
+                  </button>
               <button className="nav-item nav-subitem" type="button">
                 Object Removal
               </button>

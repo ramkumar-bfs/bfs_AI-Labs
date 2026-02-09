@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'auth_app',
     'image_generation',
+    'image_to_image',
 ]
 
 MIDDLEWARE = [
